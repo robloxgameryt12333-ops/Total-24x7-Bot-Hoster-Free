@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Your Bot - TOTAL 24X7 BOT HOSTER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Host Your Bot</h1>
+        <p>Follow the steps to deploy your Discord bot 24x7</p>
+    </header>
+
+    <main>
+        <!-- Step 1: Repository Option -->
+        <section>
+            <h2>Step 1: Choose Repository</h2>
+            <label><input type="radio" name="repoOption" value="create"> Create New</label>
+            <label><input type="radio" name="repoOption" value="github"> Import from GitHub</label>
+
+            <div id="githubInput" style="display:none; margin-top:10px;">
+                <label>GitHub Repo URL:</label>
+                <input type="text" id="repoURL" placeholder="https://github.com/user/repo">
+            </div>
+        </section>
+
+        <!-- Step 2: Bot Token -->
+        <section>
+            <h2>Step 2: Enter Bot Details</h2>
+            <label>Bot Name:</label>
+            <input type="text" id="botName" placeholder="My Cool Bot">
+
+            <label>Bot Token:</label>
+            <input type="password" id="botToken" placeholder="Paste your token here">
+
+            <button id="deployBtn">Deploy Bot</button>
+        </section>
+
+        <!-- Step 3: Status -->
+        <section id="statusSection" style="display:none;">
+            <h2>Deployment Status</h2>
+            <p id="botStatus">Deploying...</p>
+        </section>
+    </main>
+
+    <script>
+        // Repository Option Logic
+        const radios = document.getElementsByName('repoOption');
+        radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if(radio.value === 'github'){
+                    document.getElementById('githubInput').style.display = 'block';
+                } else {
+                    document.getElementById('githubInput').style.display = 'none';
+                }
+            });
+        });
+
+        // Deploy Button Logic (frontend simulation)
+        document.getElementById('deployBtn').addEventListener('click', () => {
+            const botName = document.getElementById('botName').value;
+            const botToken = document.getElementById('botToken').value;
+            const repoURL = document.getElementById('repoURL').value;
+
+            if(!botName || !botToken) {
+                alert("Please enter Bot Name and Token!");
+                return;
+            }
+
+            document.getElementById('statusSection').style.display = 'block';
+            document.getElementById('botStatus').innerText = `Bot "${botName}" is deploying...`;
+
+            // Simulate deployment delay
+            setTimeout(() => {
+                document.getElementById('botStatus').innerText = `Bot "${botName}" deployed successfully! ✅`;
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
